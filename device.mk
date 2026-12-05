@@ -20,8 +20,6 @@ $(call inherit-product, frameworks/native/build/tablet-10in-xhdpi-2048-dalvik-he
 # Board platform (required by device/qcom/common on AOSPA pre-product config)
 TARGET_BOARD_PLATFORM := parrot
 
-# Qualcomm
-$(call inherit-product, hardware/qcom-caf/common/common.mk)
 
 # A/B
 AB_OTA_POSTINSTALL_CONFIG += \
