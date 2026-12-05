@@ -1,0 +1,52 @@
+From dc25af3392da8fe331a7c3cd2ba34af2fa65884c Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:05:31 +0000
+Subject: [PATCH] penguin: Import commonsys-intf/display namespace in display
+ consumers
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ gralloc/Android.bp             | 4 ++++
+ libqdmetadata/Android.bp       | 4 ++++
+ services/config/src/Android.bp | 4 ++++
+ 3 files changed, 12 insertions(+)
+
+diff --git a/gralloc/Android.bp b/gralloc/Android.bp
+index 2c28cf6..9a3a431 100644
+--- a/gralloc/Android.bp
++++ b/gralloc/Android.bp
+@@ -1,3 +1,7 @@
++soong_namespace {
++    imports: ["vendor/qcom/opensource/commonsys-intf/display"],
++}
++
+ cc_library_shared {
+     name: "libgralloc.system.qti",
+     system_ext_specific: true,
+diff --git a/libqdmetadata/Android.bp b/libqdmetadata/Android.bp
+index 181eb16..bd74533 100644
+--- a/libqdmetadata/Android.bp
++++ b/libqdmetadata/Android.bp
+@@ -1,3 +1,7 @@
++soong_namespace {
++    imports: ["vendor/qcom/opensource/commonsys-intf/display"],
++}
++
+ cc_library_shared {
+     name: "libqdMetaData.system",
+     system_ext_specific: true,
+diff --git a/services/config/src/Android.bp b/services/config/src/Android.bp
+index 307f773..0e95251 100644
+--- a/services/config/src/Android.bp
++++ b/services/config/src/Android.bp
+@@ -1,3 +1,7 @@
++soong_namespace {
++    imports: ["vendor/qcom/opensource/commonsys-intf/display"],
++}
++
+ cc_library_shared {
+     name: "libdisplayconfig.system.qti",
+     system_ext_specific: true,
+-- 
+2.55.0
+
