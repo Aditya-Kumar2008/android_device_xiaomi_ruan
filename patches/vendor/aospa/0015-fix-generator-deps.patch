@@ -1,0 +1,30 @@
+From ab795bebf460c660789f353d27987fce1277deb7 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:06:45 +0000
+Subject: [PATCH] build/soong: Drop unused soong-shared and pathtools plugin
+ deps
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ build/soong/Android.bp | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index 2e1a76ee..8aeea820 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -6,11 +6,9 @@ bootstrap_go_package {
+     pkgPath: "aospa/soong/generator",
+     deps: [
+         "blueprint",
+-        "blueprint-pathtools",
+         "blueprint-proptools",
+         "soong",
+         "soong-android",
+-        "soong-shared",
+     ],
+     srcs: [
+         "generator/generator.go",
+-- 
+2.55.0
+
