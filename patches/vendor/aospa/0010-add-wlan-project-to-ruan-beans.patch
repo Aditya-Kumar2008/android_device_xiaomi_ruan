@@ -1,0 +1,23 @@
+From 18f1469f235bc70c071c777da50d8a12354d7859 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:41:13 +0000
+Subject: [PATCH] products: Add qcom-caf/wlan (qcwcn) to ruan beans
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ products/ruan/beans.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/products/ruan/beans.xml b/products/ruan/beans.xml
+index f9a3dcfd..b3582043 100644
+--- a/products/ruan/beans.xml
++++ b/products/ruan/beans.xml
+@@ -21,4 +21,5 @@
+   <project path="device/lineage/sepolicy" name="LineageOS/android_device_lineage_sepolicy" remote="github" revision="lineage-24.0" />
+   <project path="hardware/qcom-caf/common" name="LineageOS/android_hardware_qcom-caf_common" remote="github" revision="lineage-24.0" />
+   <project path="hardware/google/pixel" name="LineageOS/android_hardware_google_pixel" remote="github" revision="lineage-24.0" />
++  <project path="hardware/qcom-caf/wlan" name="LineageOS/android_hardware_qcom-caf_wlan" remote="github" revision="lineage-24.0" />
+ </manifest>
+-- 
+2.55.0
+
