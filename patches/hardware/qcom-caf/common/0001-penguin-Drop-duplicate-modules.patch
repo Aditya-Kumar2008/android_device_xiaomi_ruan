@@ -1,0 +1,1073 @@
+From e462ba6682e4b04a2a50806cd3129c6b5ec12b52 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 17:40:33 +0000
+Subject: [PATCH] penguin: Drop duplicate modules defined in device/qcom/common
+ and core-utils
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp            | 965 ------------------------------------------
+ fwk-detect/Android.bp |  49 ---
+ memtrack/Android.bp   |  22 -
+ 3 files changed, 1036 deletions(-)
+ delete mode 100644 Android.bp
+ delete mode 100644 fwk-detect/Android.bp
+ delete mode 100644 memtrack/Android.bp
+
+diff --git a/Android.bp b/Android.bp
+deleted file mode 100644
+index 6d39a3f..0000000
+--- a/Android.bp
++++ /dev/null
+@@ -1,965 +0,0 @@
+-//
+-// Copyright (C) 2022-2025 The LineageOS Project
+-// SPDX-License-Identifier: Apache-2.0
+-//
+-
+-cc_library_headers {
+-    name: "audio_kernel_headers",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-cc_library_headers {
+-    name: "qti_audio_kernel_uapi",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-cc_library_headers {
+-    name: "qti_display_kernel_headers",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-cc_library_headers {
+-    name: "qti_ipa_kernel_headers",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-cc_library_headers {
+-    name: "qti_kernel_headers",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-cc_library_headers {
+-    name: "smmu_proxy_uapi_header",
+-    defaults: ["generated_kernel_header_defaults"],
+-}
+-
+-soong_config_module_type {
+-    name: "android_hardware_qtiaudio_config_default",
+-    module_type: "cc_defaults",
+-    config_namespace: "android_hardware_audio",
+-    bool_variables: [
+-        "run_64bit",
+-    ],
+-    properties: ["compile_multilib"],
+-}
+-
+-android_hardware_qtiaudio_config_default {
+-    name: "android_hardware_qtiaudio_config_defaults",
+-
+-    soong_config_variables: {
+-        run_64bit: {
+-            compile_multilib: "64",
+-        },
+-    },
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/modem",
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/apq/gnss",
+-        default: "/mnt/vendor/persist/rfs/apq/gnss",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_apq_gnss_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/apq/gnss/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/lpass",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/adsp",
+-        default: "/mnt/vendor/persist/rfs/mdm/adsp",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_adsp_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/adsp/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/cdsp",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/cdsp",
+-        default: "/mnt/vendor/persist/rfs/mdm/cdsp",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_cdsp_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/cdsp/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/modem",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "mpss_firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        "firmware_modem": "/vendor/firmware-modem",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/mpss",
+-        default: "/mnt/vendor/persist/rfs/mdm/mpss",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_mpss_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/mpss/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/hlos",
+-    symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/ois",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/readonly/firmware",
+-    symlink_target: "/vendor/firmware_mnt",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/readwrite",
+-    symlink_target: "/mnt/vendor/persist/rfs/mdm/ois",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_ois_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/ois/shared",
+-    symlink_target: "/mnt/vendor/persist/rfs/shared",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/slpi",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/slpi",
+-        default: "/mnt/vendor/persist/rfs/mdm/slpi",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_slpi_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/slpi/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/tn",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/tn",
+-        default: "/mnt/vendor/persist/rfs/mdm/tn",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_tn_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/tn/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/wpss",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/mdm/wpss",
+-        default: "/mnt/vendor/persist/rfs/mdm/wpss",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_mdm_wpss_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/mdm/wpss/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/lpass",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/msm/adsp",
+-        default: "/mnt/vendor/persist/rfs/msm/adsp",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_adsp_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/adsp/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/cdsp",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/msm/cdsp",
+-        default: "/mnt/vendor/persist/rfs/msm/cdsp",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_cdsp_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/cdsp/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/modem",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "mpss_firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        "firmware_modem": "/vendor/firmware-modem",
+-        "modem_firmware": "/vendor/modem_firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/msm/mpss",
+-        default: "/mnt/vendor/persist/rfs/msm/mpss",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_mpss_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/mpss/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/hlos",
+-    symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/ois",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/readonly/firmware",
+-    symlink_target: "/vendor/firmware_mnt",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/readwrite",
+-    symlink_target: "/mnt/vendor/persist/rfs/msm/ois",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_ois_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/ois/shared",
+-    symlink_target: "/mnt/vendor/persist/rfs/shared",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/slpi",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/msm/slpi",
+-        default: "/mnt/vendor/persist/rfs/msm/slpi",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_slpi_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/slpi/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_hlos_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/hlos",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/hlos_rfs/shared",
+-        default: "/mnt/vendor/persist/hlos_rfs/shared",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_ramdumps_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/ramdumps",
+-    symlink_target: "/data/vendor/tombstones/rfs/wpss",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_readonly_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/readonly/firmware",
+-    symlink_target: select(soong_config_variable("rfs", "firmware_symlink_target"), {
+-        "firmware": "/firmware",
+-        default: "/vendor/firmware_mnt",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_readonly_vendor_firmware_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/readonly/vendor/firmware",
+-    symlink_target: "/vendor/firmware",
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_readwrite_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/readwrite",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/msm/wpss",
+-        default: "/mnt/vendor/persist/rfs/msm/wpss",
+-    }),
+-}
+-
+-install_symlink {
+-    name: "rfs_msm_wpss_shared_symlink",
+-    vendor: true,
+-    installed_location: "rfs/msm/wpss/shared",
+-    symlink_target: select(soong_config_variable("rfs", "persist_symlink_target"), {
+-        "persist": "/persist/rfs/shared",
+-        default: "/mnt/vendor/persist/rfs/shared",
+-    }),
+-}
+-
+-mkdir {
+-    name: "vendor_bt_firmware_mountpoint",
+-    dir: "bt_firmware",
+-    vendor: true,
+-}
+-
+-mkdir {
+-    name: "vendor_dsp_mountpoint",
+-    dir: "dsp",
+-    vendor: true,
+-}
+-
+-mkdir {
+-    name: "vendor_firmware_mnt_mountpoint",
+-    dir: "firmware_mnt",
+-    vendor: true,
+-}
+-
+-mkdir {
+-    name: "vendor_firmware-modem_mountpoint",
+-    dir: "firmware-modem",
+-    vendor: true,
+-}
+-
+-mkdir {
+-    name: "vendor_soccp_firmware_mountpoint",
+-    dir: "soccp_firmware",
+-    vendor: true,
+-}
+-
+-mkdir {
+-    name: "vendor_vm-system_mountpoint",
+-    dir: "vm-system",
+-    vendor: true,
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_com_qualcomm_qti_dpm_api_interface",
+-    interfaces: [
+-        "com.qualcomm.qti.dpm.api@1.0::IdpmQmi",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_display_color_interface",
+-    interfaces: [
+-        "vendor.display.color@1.0::IDisplayColor",
+-        "vendor.display.color@1.1::IDisplayColor",
+-        "vendor.display.color@1.2::IDisplayColor",
+-        "vendor.display.color@1.3::IDisplayColor",
+-        "vendor.display.color@1.4::IDisplayColor",
+-        "vendor.display.color@1.5::IDisplayColor",
+-        "vendor.display.color@1.6::IDisplayColor",
+-        "vendor.display.color@1.7::IDisplayColor",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_display_postproc_interface",
+-    interfaces: [
+-        "vendor.display.postproc@1.0::IDisplayPostproc",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_alarm_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.alarm@1.0::IAlarm",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_data_iwlan_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.data.iwlan@1.0::IIWlan",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_dsp_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.dsp@1.0::IDspService",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_embmssl_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.embmssl@1.0::IEmbms",
+-        "vendor.qti.hardware.embmssl@1.1::IEmbms",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_factory_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.factory@1.0::IFactory",
+-        "vendor.qti.hardware.factory@1.1::IFactory",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-     name: "hidl_vendor_qti_hardware_iop_interface",
+-     interfaces: [
+-        "vendor.qti.hardware.iop@2.0::IIop",
+-     ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_limits_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.limits@1.0::ILimits",
+-        "vendor.qti.hardware.limits@1.1::ILimits",
+-        "vendor.qti.hardware.limits@1.2::ILimits",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_radio_ims_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.radio.ims@1.0::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.1::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.2::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.3::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.4::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.5::IImsRadio",
+-        "vendor.qti.hardware.radio.ims@1.6::IImsRadio",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_radio_qtiradio_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.radio.qtiradio@1.0::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.0::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.1::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.2::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.3::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.4::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.5::IQtiRadio",
+-        "vendor.qti.hardware.radio.qtiradio@2.6::IQtiRadio",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_sigma_miracast_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.sigma_miracast@1.0::Isigma_miracast",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_qconfig_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.qconfig@1.0::IQConfig",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_vpp_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.vpp@1.1::IHidlVppService",
+-        "vendor.qti.hardware.vpp@1.2::IHidlVppService",
+-        "vendor.qti.hardware.vpp@1.3::IHidlVppService",
+-        "vendor.qti.hardware.vpp@1.4::IHidlVppService",
+-        "vendor.qti.hardware.vpp@2.0::IHidlVppService",
+-    ],
+-}
+-
+-prebuilt_hidl_interfaces {
+-    name: "hidl_vendor_qti_hardware_wigig_netperftuner_interface",
+-    interfaces: [
+-        "vendor.qti.hardware.wigig.netperftuner@1.0::INetPerfTuner",
+-    ],
+-}
+diff --git a/fwk-detect/Android.bp b/fwk-detect/Android.bp
+deleted file mode 100644
+index 3ac83bb..0000000
+--- a/fwk-detect/Android.bp
++++ /dev/null
+@@ -1,49 +0,0 @@
+-cc_library_shared {
+-    name: "libqti_vndfwk_detect",
+-    srcs: ["vndfwk-detect.c"],
+-    shared_libs: ["libcutils"],
+-    system_ext_specific: true,
+-    vendor_available: true,
+-    export_include_dirs: ["."],
+-
+-    compile_multilib: "both",
+-    cflags: [
+-        "-Wall",
+-        "-Werror",
+-    ],
+-}
+-
+-cc_library_shared {
+-    name: "libvndfwk_detect_jni.qti",
+-    srcs: ["jni/com_qualcomm_qti_VndFwkDetect.cpp"],
+-    shared_libs: [
+-        "libqti_vndfwk_detect",
+-        "libcutils",
+-        "libutils",
+-        "liblog",
+-    ],
+-    header_libs: [
+-        "jni_headers",
+-    ],
+-    system_ext_specific: true,
+-    vendor_available: true,
+-    compile_multilib: "both",
+-
+-    cflags: [
+-        "-Wno-unused-parameter",
+-    ],
+-}
+-
+-java_library_static {
+-    name: "vndfwk.detect",
+-    srcs: ["src/**/*.java"],
+-    sdk_version: "current",
+-}
+-
+-install_symlink {
+-    name: "CneApp.libvndfwk_detect_jni.qti_symlink",
+-    vendor: true,
+-    installed_location: "app/CneApp/lib/arm64/libvndfwk_detect_jni.qti.so",
+-    symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti.so",
+-    required: ["libvndfwk_detect_jni.qti.vendor"],
+-}
+diff --git a/memtrack/Android.bp b/memtrack/Android.bp
+deleted file mode 100644
+index 1d073e5..0000000
+--- a/memtrack/Android.bp
++++ /dev/null
+@@ -1,22 +0,0 @@
+-cc_binary {
+-    name: "vendor.qti.hardware.memtrack-service",
+-    relative_install_path: "hw",
+-    init_rc: ["memtrack_qti.rc"],
+-    vintf_fragments: ["memtrack_qti.xml"],
+-    vendor: true,
+-    cflags: [
+-        "-Werror",
+-        "-DLOG_TAG=\"memtrack\""
+-    ],
+-    shared_libs: [
+-        "libbase",
+-        "liblog",
+-        "libbinder_ndk",
+-        "android.hardware.memtrack-V1-ndk",
+-    ],
+-    srcs: [
+-        "service.cpp",
+-        "memtrack.cpp",
+-        "memtrack_kgsl.cpp",
+-    ],
+-}
+-- 
+2.55.0
+
