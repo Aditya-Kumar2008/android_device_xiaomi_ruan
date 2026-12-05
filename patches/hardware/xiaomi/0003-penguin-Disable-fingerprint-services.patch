@@ -1,0 +1,25 @@
+From ba1da61e6606788e355b63ccaa396b10ca22c296 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:02:37 +0000
+Subject: [PATCH] penguin: Disable fingerprint services (no fingerprint sensor
+ on ruan)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ aidl/fingerprint/{Android.bp => Android.bp.disabled}            | 0
+ hidl/biometrics/fingerprint/{Android.bp => Android.bp.disabled} | 0
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename aidl/fingerprint/{Android.bp => Android.bp.disabled} (100%)
+ rename hidl/biometrics/fingerprint/{Android.bp => Android.bp.disabled} (100%)
+
+diff --git a/aidl/fingerprint/Android.bp b/aidl/fingerprint/Android.bp.disabled
+similarity index 100%
+rename from aidl/fingerprint/Android.bp
+rename to aidl/fingerprint/Android.bp.disabled
+diff --git a/hidl/biometrics/fingerprint/Android.bp b/hidl/biometrics/fingerprint/Android.bp.disabled
+similarity index 100%
+rename from hidl/biometrics/fingerprint/Android.bp
+rename to hidl/biometrics/fingerprint/Android.bp.disabled
+-- 
+2.55.0
+
