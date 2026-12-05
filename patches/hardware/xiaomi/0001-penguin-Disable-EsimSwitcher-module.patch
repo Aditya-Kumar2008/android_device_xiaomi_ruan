@@ -1,0 +1,19 @@
+From 4c6e54508e20dbe0c69f4416402847799de47b83 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:58:04 +0000
+Subject: [PATCH] penguin: Disable EsimSwitcher module (needs
+ org.lineageos.settings.resources, absent on AOSPA; eSIM unsupported on ruan)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ packages/EsimSwitcher/{Android.bp => Android.bp.disabled} | 0
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ rename packages/EsimSwitcher/{Android.bp => Android.bp.disabled} (100%)
+
+diff --git a/packages/EsimSwitcher/Android.bp b/packages/EsimSwitcher/Android.bp.disabled
+similarity index 100%
+rename from packages/EsimSwitcher/Android.bp
+rename to packages/EsimSwitcher/Android.bp.disabled
+-- 
+2.55.0
+
