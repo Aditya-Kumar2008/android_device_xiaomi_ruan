@@ -1,0 +1,23 @@
+From a6adf018908573dca607db1cf276246179aa68b3 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:14:07 +0000
+Subject: [PATCH] products: Add sm8450 audio primary-hal to ruan beans
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ products/ruan/beans.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/products/ruan/beans.xml b/products/ruan/beans.xml
+index a752d093..f19e418c 100644
+--- a/products/ruan/beans.xml
++++ b/products/ruan/beans.xml
+@@ -23,4 +23,5 @@
+   <project path="hardware/google/pixel" name="LineageOS/android_hardware_google_pixel" remote="github" revision="lineage-24.0" />
+   <project path="hardware/qcom-caf/wlan" name="yaap/hardware_qcom-caf_wlan" remote="github" revision="seventeen" />
+   <project path="vendor/qcom/opensource/audioreach-graphservices" name="LineageOS/android_vendor_qcom_opensource_audioreach-graphservices" remote="github" revision="lineage-24.0-caf-sm8450" />
++  <project path="hardware/qcom-caf/sm8450/audio/primary-hal" name="LineageOS/android_hardware_qcom_audio-ar" remote="github" revision="lineage-24.0-caf-sm8450" />
+ </manifest>
+-- 
+2.55.0
+
