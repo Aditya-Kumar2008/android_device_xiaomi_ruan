@@ -1,0 +1,411 @@
+From 0afe94a923f65780799ee24d24c06076e41ff1c1 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:00:56 +0000
+Subject: [PATCH] penguin: Restore upstream Android.bp minus modules duplicated
+ in device/qcom/common
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp | 350 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 350 insertions(+)
+
+diff --git a/Android.bp b/Android.bp
+index cfdb617..2aa8726 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -8,31 +8,43 @@ cc_library_headers {
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ cc_library_headers {
+     name: "qti_audio_kernel_uapi",
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ cc_library_headers {
+     name: "qti_display_kernel_headers",
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ cc_library_headers {
+     name: "qti_ipa_kernel_headers",
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ cc_library_headers {
+     name: "qti_kernel_headers",
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ cc_library_headers {
+     name: "smmu_proxy_uapi_header",
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++
++
+ soong_config_module_type {
+     name: "android_hardware_qtiaudio_config_default",
+     module_type: "cc_defaults",
+@@ -42,6 +54,9 @@ soong_config_module_type {
+     ],
+     properties: ["compile_multilib"],
+ }
++
++
++
+ android_hardware_qtiaudio_config_default {
+     name: "android_hardware_qtiaudio_config_defaults",
+ 
+@@ -51,3 +66,338 @@ android_hardware_qtiaudio_config_default {
+         },
+     },
+ }
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++
++mkdir {
++    name: "vendor_soccp_firmware_mountpoint",
++    dir: "soccp_firmware",
++    vendor: true,
++}
++
++
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_com_qualcomm_qti_dpm_api_interface",
++    interfaces: [
++        "com.qualcomm.qti.dpm.api@1.0::IdpmQmi",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_display_color_interface",
++    interfaces: [
++        "vendor.display.color@1.0::IDisplayColor",
++        "vendor.display.color@1.1::IDisplayColor",
++        "vendor.display.color@1.2::IDisplayColor",
++        "vendor.display.color@1.3::IDisplayColor",
++        "vendor.display.color@1.4::IDisplayColor",
++        "vendor.display.color@1.5::IDisplayColor",
++        "vendor.display.color@1.6::IDisplayColor",
++        "vendor.display.color@1.7::IDisplayColor",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_display_postproc_interface",
++    interfaces: [
++        "vendor.display.postproc@1.0::IDisplayPostproc",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_alarm_interface",
++    interfaces: [
++        "vendor.qti.hardware.alarm@1.0::IAlarm",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_data_iwlan_interface",
++    interfaces: [
++        "vendor.qti.hardware.data.iwlan@1.0::IIWlan",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_dsp_interface",
++    interfaces: [
++        "vendor.qti.hardware.dsp@1.0::IDspService",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_embmssl_interface",
++    interfaces: [
++        "vendor.qti.hardware.embmssl@1.0::IEmbms",
++        "vendor.qti.hardware.embmssl@1.1::IEmbms",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_factory_interface",
++    interfaces: [
++        "vendor.qti.hardware.factory@1.0::IFactory",
++        "vendor.qti.hardware.factory@1.1::IFactory",
++    ],
++}
++
++
++
++
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_radio_ims_interface",
++    interfaces: [
++        "vendor.qti.hardware.radio.ims@1.0::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.1::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.2::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.3::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.4::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.5::IImsRadio",
++        "vendor.qti.hardware.radio.ims@1.6::IImsRadio",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_radio_qtiradio_interface",
++    interfaces: [
++        "vendor.qti.hardware.radio.qtiradio@1.0::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.0::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.1::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.2::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.3::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.4::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.5::IQtiRadio",
++        "vendor.qti.hardware.radio.qtiradio@2.6::IQtiRadio",
++    ],
++}
++
++
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_qconfig_interface",
++    interfaces: [
++        "vendor.qti.hardware.qconfig@1.0::IQConfig",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_vpp_interface",
++    interfaces: [
++        "vendor.qti.hardware.vpp@1.1::IHidlVppService",
++        "vendor.qti.hardware.vpp@1.2::IHidlVppService",
++        "vendor.qti.hardware.vpp@1.3::IHidlVppService",
++        "vendor.qti.hardware.vpp@1.4::IHidlVppService",
++        "vendor.qti.hardware.vpp@2.0::IHidlVppService",
++    ],
++}
++
++
++
++prebuilt_hidl_interfaces {
++    name: "hidl_vendor_qti_hardware_wigig_netperftuner_interface",
++    interfaces: [
++        "vendor.qti.hardware.wigig.netperftuner@1.0::INetPerfTuner",
++    ],
++}
+-- 
+2.55.0
+
