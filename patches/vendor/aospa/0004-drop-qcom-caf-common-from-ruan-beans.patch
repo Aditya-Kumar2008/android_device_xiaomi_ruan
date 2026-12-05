@@ -1,0 +1,26 @@
+From affcdbfacd830444cd3cfc99e7978a7431e232da Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 17:32:40 +0000
+Subject: [PATCH] products: Drop qcom-caf/common from ruan beans (AOSPA common
+ provides matrices/modules)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ products/ruan/beans.xml | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/products/ruan/beans.xml b/products/ruan/beans.xml
+index a1f29966..4d5cfc24 100644
+--- a/products/ruan/beans.xml
++++ b/products/ruan/beans.xml
+@@ -11,7 +11,6 @@
+   <project path="kernel/xiaomi/sm7435-modules" name="noble6/kernel_xiaomi_garnet-modules" remote="github" revision="bka" clone-depth="1" />
+   <project path="hardware/xiaomi" name="LineageOS/android_hardware_xiaomi" remote="github" revision="lineage-24.0" />
+   <project path="hardware/lineage/interfaces" name="LineageOS/android_hardware_lineage_interfaces" remote="github" revision="lineage-24.0" />
+-  <project path="hardware/qcom-caf/common" name="LineageOS/android_hardware_qcom-caf_common" remote="github" revision="lineage-24.0" />
+   <project path="vendor/strand" name="noble6/strand" remote="github" revision="main" />
+   <project path="hardware/qcom/display" name="AOSPA/android_hardware_qcom_display" remote="aospa" revision="calcite-8450" />
+   <project path="hardware/qcom/gps" name="AOSPA/android_hardware_qcom_gps" remote="aospa" revision="calcite-8450" />
+-- 
+2.55.0
+
