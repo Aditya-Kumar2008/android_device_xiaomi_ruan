@@ -1,0 +1,29 @@
+From 02eed7f705949fd35d32ad34b802d75da7975792 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 21:09:09 +0000
+Subject: [PATCH] build/soong: Point prebuilt_kernel_includes at
+ headers_install
+
+TARGET_PREBUILT_KERNEL_HEADERS is a Lineage soong variable absent on AOSPA. Use the same headers_install as generated_kernel_includes; correct fallback for prebuilt mode and never executed in source mode.
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ build/soong/Android.bp | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/build/soong/Android.bp b/build/soong/Android.bp
+index 8aeea820..2da9fd53 100644
+--- a/build/soong/Android.bp
++++ b/build/soong/Android.bp
+@@ -42,7 +42,7 @@ lineage_generator {
+ lineage_generator {
+     name: "prebuilt_kernel_includes",
+     cmd: "set -e; " +
+-         "mkdir -p $(genDir) && gzip -d < $(TARGET_PREBUILT_KERNEL_HEADERS) | tar -x -C $(genDir) && " +
++         "mkdir -p $(genDir) && make -C kernel/xiaomi/sm7435 O=$(genDir) ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- headers_install INSTALL_HDR_PATH=$(genDir) && " +
+          "python3 ./bionic/libc/kernel/tools/clean_header.py -u $(genDir)/usr/include/asm/signal.h $(genDir)/usr/include/asm-generic/signal.h $(genDir)/usr/include/linux/eventpoll.h",
+     export_include_dirs: [
+         "usr/audio/include/uapi",
+-- 
+2.55.0
+
