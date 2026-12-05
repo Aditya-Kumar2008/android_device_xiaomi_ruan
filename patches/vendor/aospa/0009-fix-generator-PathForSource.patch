@@ -1,0 +1,27 @@
+From be0ec215b165c34393b3e79ebc15893a700f4956 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:31:36 +0000
+Subject: [PATCH] build/soong: Use android.PathForSource (no Relaxed variant in
+ AOSPA soong)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ build/soong/generator/generator.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/build/soong/generator/generator.go b/build/soong/generator/generator.go
+index c70ef5f0..f22eb639 100644
+--- a/build/soong/generator/generator.go
++++ b/build/soong/generator/generator.go
+@@ -217,7 +217,7 @@ func (g *Module) GenerateAndroidBuildActions(ctx android.ModuleContext) {
+ 				// sbox can only copy files, not directories, into the sandbox.
+ 				continue
+ 			}
+-			g.inputDeps = append(g.inputDeps, android.PathForSourceRelaxed(ctx, path))
++			g.inputDeps = append(g.inputDeps, android.PathForSource(ctx, path))
+ 		}
+ 	}
+ 
+-- 
+2.55.0
+
