@@ -330,6 +330,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
+    vendor/qcom/opensource/commonsys/display \
     hardware/xiaomi
 
 # Telephony
