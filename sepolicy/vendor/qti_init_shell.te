@@ -6,3 +6,14 @@ allow vendor_qti_init_shell vendor_sysfs_usb_device:file w_file_perms;
 # Coresight STM policy setup in init.qcom.sh (debug tracing only).
 dontaudit vendor_qti_init_shell configfs:dir { add_name create setattr write };
 dontaudit vendor_qti_init_shell self:capability dac_read_search;
+
+# init.ruan.zram.sh tunes zram0 size and re-enables swap.
+allow vendor_qti_init_shell sysfs_zram:dir r_dir_perms;
+allow vendor_qti_init_shell sysfs_zram:file rw_file_perms;
+allow vendor_qti_init_shell swap_block_device:blk_file rw_file_perms;
+allow vendor_qti_init_shell self:capability sys_admin;
+
+# init.ruan.pen_wake.sh re-arms xiaomi-pen to prevent first-stroke cutoffs.
+allow vendor_qti_init_shell xiaomi_pen_exec:file rx_file_perms;
+get_prop(vendor_qti_init_shell, vendor_pen_active_prop)
+get_prop(vendor_qti_init_shell, vendor_pen_prop)

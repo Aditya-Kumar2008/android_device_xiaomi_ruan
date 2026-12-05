@@ -141,3 +141,27 @@ on property:persist.vendor.radio.atfwd.start=false
 
 on property:vendor.radio.atfwd.start=false
     stop vendor.atfwd
+
+service vendor.zram_tune /vendor/bin/init.ruan.zram.sh
+    class main
+    user root
+    group root
+    oneshot
+    disabled
+    seclabel u:r:vendor_qti_init_shell:s0
+
+on property:sys.boot_completed=1
+    start vendor.zram_tune
+
+on property:persist.sys.zram_size_gb=*
+    start vendor.zram_tune
+
+service vendor.pen_wake /vendor/bin/init.ruan.pen_wake.sh
+    class late_start
+    user root
+    group root
+    disabled
+    seclabel u:r:vendor_qti_init_shell:s0
+
+on property:sys.boot_completed=1
+    start vendor.pen_wake

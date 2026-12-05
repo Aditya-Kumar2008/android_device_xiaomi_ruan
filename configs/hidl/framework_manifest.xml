@@ -26,14 +26,5 @@ OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
 IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
 <manifest version="1.0" type="framework">
-    <!--QDMA hal-->
-    <hal format="hidl">
-        <name>vendor.qti.hardware.qccsyshal</name>
-        <transport>hwbinder</transport>
-        <version>1.2</version>
-        <interface>
-            <name>IQccsyshal</name>
-            <instance>qccsyshal</instance>
-        </interface>
-    </hal>
+    <!-- qccsyshal is declared in device/qcom/qssi_64/framework_manifest.xml (via device/qcom/common); duplicate entry removed for AOSPA QSSI builds. -->
 </manifest>

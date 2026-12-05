@@ -51,4 +51,9 @@
          re-established on the target transport when condition is allowed for bringing up a
          new network. -->
     <bool name="config_enhanced_iwlan_handover_check">false</bool>
+
+    <!-- Enable IMS/VoLTE/VT/WFC platform availability on ruan (5G) -->
+    <bool name="config_device_volte_available">true</bool>
+    <bool name="config_device_vt_available">true</bool>
+    <bool name="config_device_wfc_ims_available">true</bool>
 </resources>

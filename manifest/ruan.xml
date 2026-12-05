@@ -6,11 +6,12 @@
 <manifest>
   <!-- Remotes -->
   <remote name="ruan-dev" fetch="https://github.com/noble6/" />
+  <remote name="aditya-dev" fetch="https://github.com/Aditya-Kumar2008/" />
   <remote name="github-non-los" fetch="https://github.com/" />
   <remote name="nekoshirro" fetch="https://github.com/nekoshirro/" />
 
   <!-- Device tree -->
-  <project path="device/xiaomi/ruan" name="device_xiaomi_ruan" remote="ruan-dev" revision="lineage-24.0" />
+  <project path="device/xiaomi/ruan" name="android_device_xiaomi_ruan" remote="aditya-dev" revision="penguinos-17" />
 
   <!-- Prebuilt stock vendor modules, dtb (+ stock Image as fallback) -->
   <project path="device/xiaomi/ruan-kernel" name="device_xiaomi_ruan-kernel" remote="ruan-dev" revision="axion" />
