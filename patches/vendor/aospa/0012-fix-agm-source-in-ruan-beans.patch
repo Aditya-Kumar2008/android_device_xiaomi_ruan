@@ -1,0 +1,26 @@
+From ce5a527c9fe0de8140f56532948304ff4636cef7 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:53:56 +0000
+Subject: [PATCH] products: Fix agm source in ruan beans (LineageOS caf-sm8450)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ products/ruan/beans.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/products/ruan/beans.xml b/products/ruan/beans.xml
+index e8824394..f5856e26 100644
+--- a/products/ruan/beans.xml
++++ b/products/ruan/beans.xml
+@@ -15,7 +15,7 @@
+   <project path="hardware/qcom/display" name="AOSPA/android_hardware_qcom_display" remote="aospa" revision="calcite-8450" />
+   <project path="hardware/qcom/gps" name="AOSPA/android_hardware_qcom_gps" remote="aospa" revision="calcite-8450" />
+   <project path="hardware/qcom/media" name="AOSPA/android_hardware_qcom_media" remote="aospa" revision="calcite-8450" />
+-  <project path="vendor/qcom/opensource/agm" name="AOSPA/android_vendor_qcom_opensource_agm" remote="aospa" revision="calcite-8450" />
++  <project path="vendor/qcom/opensource/agm" name="LineageOS/android_vendor_qcom_opensource_agm" remote="github" revision="lineage-24.0-caf-sm8450" />
+   <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="AOSPA/android_hardware_qcom_audio" remote="aospa" revision="calcite-8450" />
+   <project path="vendor/qcom/opensource/pal" name="AOSPA/android_vendor_qcom_opensource_arpal-lx" remote="aospa" revision="calcite-8450" />
+   <project path="device/lineage/sepolicy" name="LineageOS/android_device_lineage_sepolicy" remote="github" revision="lineage-24.0" />
+-- 
+2.55.0
+
