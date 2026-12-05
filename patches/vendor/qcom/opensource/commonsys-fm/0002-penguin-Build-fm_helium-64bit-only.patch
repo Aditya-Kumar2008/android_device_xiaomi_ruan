@@ -1,0 +1,25 @@
+From 8f9bff7f81701b5e31d3f702fb9177c9731c0f08 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:50:25 +0000
+Subject: [PATCH] penguin: Build fm_helium 64-bit only (matches libfm-hci)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ helium/Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/helium/Android.bp b/helium/Android.bp
+index b10722e..114f807 100644
+--- a/helium/Android.bp
++++ b/helium/Android.bp
+@@ -2,6 +2,7 @@
+ 
+ cc_library_shared {
+     name: "fm_helium",
++    compile_multilib: "64",
+ 
+     srcs: [
+         "radio_helium_hal.c",
+-- 
+2.55.0
+
