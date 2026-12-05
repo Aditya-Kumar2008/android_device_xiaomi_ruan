@@ -1,0 +1,39 @@
+From ede6d3063f56080693264352f0ec3f00e3cb1c0e Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:56:49 +0000
+Subject: [PATCH] penguin: Restore qtiaudio config defaults modules
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/Android.bp b/Android.bp
+index 9a1f6c7..cfdb617 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -33,3 +33,21 @@ cc_library_headers {
+     defaults: ["generated_kernel_header_defaults"],
+ }
+ 
++soong_config_module_type {
++    name: "android_hardware_qtiaudio_config_default",
++    module_type: "cc_defaults",
++    config_namespace: "android_hardware_audio",
++    bool_variables: [
++        "run_64bit",
++    ],
++    properties: ["compile_multilib"],
++}
++android_hardware_qtiaudio_config_default {
++    name: "android_hardware_qtiaudio_config_defaults",
++
++    soong_config_variables: {
++        run_64bit: {
++            compile_multilib: "64",
++        },
++    },
++}
+-- 
+2.55.0
+
