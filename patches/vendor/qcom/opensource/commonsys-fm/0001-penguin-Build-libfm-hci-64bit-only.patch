@@ -1,0 +1,26 @@
+From 76d113c903159c481f2a113f088a9a704728d40e Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:47:55 +0000
+Subject: [PATCH] penguin: Build libfm-hci 64-bit only (fm@1.0 prebuilt is
+ arm64)
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ fm_hci/Android.bp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/fm_hci/Android.bp b/fm_hci/Android.bp
+index 366f7a8..42b9ab9 100644
+--- a/fm_hci/Android.bp
++++ b/fm_hci/Android.bp
+@@ -2,6 +2,7 @@
+ 
+ cc_library_shared {
+     name: "libfm-hci",
++    compile_multilib: "64",
+ 
+     srcs: ["fm_hci.cpp"],
+ 
+-- 
+2.55.0
+
