@@ -1,0 +1,23 @@
+From 191bc604915fb4ea667afe061126060728c80a90 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 16:51:00 +0000
+Subject: [PATCH] products: Add lineage sepolicy to ruan beans
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ products/ruan/beans.xml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/products/ruan/beans.xml b/products/ruan/beans.xml
+index 5bb0c539..a1f29966 100644
+--- a/products/ruan/beans.xml
++++ b/products/ruan/beans.xml
+@@ -19,4 +19,5 @@
+   <project path="vendor/qcom/opensource/agm" name="AOSPA/android_vendor_qcom_opensource_agm" remote="aospa" revision="calcite-8450" />
+   <project path="vendor/qcom/opensource/audio-hal/primary-hal" name="AOSPA/android_hardware_qcom_audio" remote="aospa" revision="calcite-8450" />
+   <project path="vendor/qcom/opensource/pal" name="AOSPA/android_vendor_qcom_opensource_arpal-lx" remote="aospa" revision="calcite-8450" />
++  <project path="device/lineage/sepolicy" name="LineageOS/android_device_lineage_sepolicy" remote="github" revision="lineage-24.0" />
+ </manifest>
+-- 
+2.55.0
+
