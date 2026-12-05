@@ -1,0 +1,57 @@
+From 3fc6f796873860694d64acb3c079369d48e680a8 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:14:30 +0000
+Subject: [PATCH] penguin: Restore kernel header libraries (qti_kernel_headers
+ etc)
+
+Slim Android.bp with only the six generated-kernel-header libraries from upstream; rfs symlink/mountpoint/hidl interface modules remain dropped (defined in device/qcom/common on AOSPA).
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 Android.bp
+
+diff --git a/Android.bp b/Android.bp
+new file mode 100644
+index 0000000..3d11a8b
+--- /dev/null
++++ b/Android.bp
+@@ -0,0 +1,34 @@
++//
++// Copyright (C) 2022-2025 The LineageOS Project
++// SPDX-License-Identifier: Apache-2.0
++//
++
++cc_library_headers {
++    name: "audio_kernel_headers",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "qti_audio_kernel_uapi",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "qti_display_kernel_headers",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "qti_ipa_kernel_headers",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "qti_kernel_headers",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "smmu_proxy_uapi_header",
++    defaults: ["generated_kernel_header_defaults"],
++}
+-- 
+2.55.0
+
