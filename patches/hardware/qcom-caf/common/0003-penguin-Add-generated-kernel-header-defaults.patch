@@ -1,0 +1,50 @@
+From dd2a29bc8f1bfba0c4ae18e860ebacd0fec45948 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 20:18:17 +0000
+Subject: [PATCH] penguin: Add generated/prebuilt kernel header defaults and
+ libraries
+
+Canonical definitions as in other ROM vendors (vendor/build/soong pattern), placed here because AOSPA vendor has no build/soong dir and caf common Android.bp is in root namespace.
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/Android.bp b/Android.bp
+index 3d11a8b..e22225d 100644
+--- a/Android.bp
++++ b/Android.bp
+@@ -32,3 +32,29 @@ cc_library_headers {
+     name: "smmu_proxy_uapi_header",
+     defaults: ["generated_kernel_header_defaults"],
+ }
++
++cc_defaults {
++    name: "generated_kernel_header_defaults",
++    generated_headers: ["generated_kernel_includes"],
++    export_generated_headers: ["generated_kernel_includes"],
++    vendor_available: true,
++    recovery_available: true,
++}
++
++cc_defaults {
++    name: "prebuilt_kernel_header_defaults",
++    generated_headers: ["prebuilt_kernel_includes"],
++    export_generated_headers: ["prebuilt_kernel_includes"],
++    vendor_available: true,
++    recovery_available: true,
++}
++
++cc_library_headers {
++    name: "generated_kernel_headers",
++    defaults: ["generated_kernel_header_defaults"],
++}
++
++cc_library_headers {
++    name: "prebuilt_kernel_headers",
++    defaults: ["prebuilt_kernel_header_defaults"],
++}
+-- 
+2.55.0
+
