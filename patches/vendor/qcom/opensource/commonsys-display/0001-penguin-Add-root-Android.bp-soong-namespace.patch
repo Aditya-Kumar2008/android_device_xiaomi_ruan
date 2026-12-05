@@ -1,0 +1,23 @@
+From 5e00413190f519c20f33aea335e109fe0e0a29e7 Mon Sep 17 00:00:00 2001
+From: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+Date: Sat, 5 Dec 2026 19:48:00 +0000
+Subject: [PATCH] penguin: Add root Android.bp soong_namespace for
+ commonsys/display
+
+Signed-off-by: Aditya Kumar <Aditya-Kumar2008@users.noreply.github.com>
+---
+ Android.bp | 2 ++
+ 1 file changed, 2 insertions(+)
+ create mode 100644 Android.bp
+
+diff --git a/Android.bp b/Android.bp
+new file mode 100644
+index 0000000..9515b25
+--- /dev/null
++++ b/Android.bp
+@@ -0,0 +1,2 @@
++soong_namespace {
++}
+-- 
+2.55.0
+
