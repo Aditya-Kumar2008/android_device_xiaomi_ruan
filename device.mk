@@ -206,6 +206,7 @@ PRODUCT_PACKAGES += \
     fstab.qcom \
     init.ruan.rc \
     init.ruan.usb_attach.sh \
+    init.ruan.pen_wake.sh \
     init.qcom.rc \
     init.recovery.qcom.rc \
     init.target.rc \
@@ -453,3 +454,7 @@ $(call inherit-product, vendor/xiaomi/ruan/ruan-vendor.mk)
 # Maintainer, shown in Strand > Updates
 PRODUCT_SYSTEM_PROPERTIES += \
     ro.strand.maintainer=4-8-2-1-1-7
+
+# Default runtime permissions for SystemUI (Bluetooth/Quick Share/Wi-Fi/Hotspot)
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/permissions/default-permissions-ruan.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/default-permissions/default-permissions-ruan.xml

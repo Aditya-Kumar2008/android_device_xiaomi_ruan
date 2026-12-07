@@ -1,1 +1,4 @@
 user=system seinfo=platform name=org.lineageos.settings domain=devicesettings_app type=system_app_data_file
+
+# Fix com.android.bluetooth zygote crash when BT APEX resolves with seinfo=default
+user=bluetooth seinfo=default domain=bluetooth type=bluetooth_data_file

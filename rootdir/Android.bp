@@ -62,3 +62,9 @@ prebuilt_etc {
     filename: "ueventd.rc",
     vendor: true,
 }
+
+sh_binary {
+    name: "init.ruan.pen_wake.sh",
+    src: "bin/init.ruan.pen_wake.sh",
+    vendor: true,
+}

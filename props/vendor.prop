@@ -147,17 +147,17 @@ debug.sf.disable_client_composition_cache=0
 # SurfaceFlinger work durations: two 120 Hz frames for apps and for SF (was 13.7/12.3 ms).
 # Recents->app janky 7.0%/11.5% (launcher/display) -> 4.7%/10.1%, QS 3.6% -> 2.8%, for ~3-4 ms
 # more touch-to-display latency (research/performance-report.md).
-debug.sf.early.app.duration=16666666
-debug.sf.early.sf.duration=16666666
-debug.sf.earlyGl.app.duration=16666666
-debug.sf.earlyGl.sf.duration=16666666
+debug.sf.early.app.duration=8333333
+debug.sf.early.sf.duration=8333333
+debug.sf.earlyGl.app.duration=8333333
+debug.sf.earlyGl.sf.duration=8333333
 debug.sf.enable_gl_backpressure=0
 debug.sf.enable_hwc_vds=1
 debug.sf.enable_transaction_tracing=false
 debug.sf.hw=0
 debug.sf.latch_unsignaled=0
-debug.sf.late.app.duration=16666666
-debug.sf.late.sf.duration=16666666
+debug.sf.late.app.duration=8333333
+debug.sf.late.sf.duration=8333333
 debug.sf.layer_caching_active_layer_timeout_ms=1000
 debug.sf.predict_hwc_composition_strategy=0
 debug.sf.set_idle_timer_ms=1100
