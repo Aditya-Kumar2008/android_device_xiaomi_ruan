@@ -43,3 +43,6 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/lib64/libtensorflowlite_gpu_jni.so \
     system/lib64/libtensorflowlite_jni.so
 PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
+
+# Strand & Resona
+$(call inherit-product, vendor/strand/strand.mk)

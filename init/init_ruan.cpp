@@ -20,6 +20,7 @@ void vendor_load_properties() {
     if (hwname == "dizi") {
         property_override("ro.product.odm.device", "dizi");
         property_override("ro.product.odm.name", "dizi_global");
+        property_override("ro.infinity.device", "dizi");
         if (sku == "n83glce" || sku == "n83p") {
             property_override("ro.product.odm.model", "24074RPD2G");
             property_override("ro.product.odm.marketname", "POCO Pad");
@@ -31,7 +32,13 @@ void vendor_load_properties() {
     } else {
         property_override("ro.product.odm.device", "ruan");
         property_override("ro.product.odm.name", "ruan_global");
-        property_override("ro.product.odm.model", "24074RPD2G");
-        property_override("ro.product.odm.marketname", "Redmi Pad Pro 5G");
+        property_override("ro.infinity.device", "ruan");
+        if (sku == "n83p" || sku == "n83glp") {
+            property_override("ro.product.odm.model", "24074RPD2G");
+            property_override("ro.product.odm.marketname", "POCO Pad 5G");
+        } else {
+            property_override("ro.product.odm.model", "24074RPD2G");
+            property_override("ro.product.odm.marketname", "Redmi Pad Pro 5G");
+        }
     }
 }
