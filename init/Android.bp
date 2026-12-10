@@ -1,0 +1,11 @@
+cc_library_static {
+    name: "libinit_ruan",
+    recovery_available: true,
+    srcs: ["init_ruan.cpp"],
+    include_dirs: [
+        "system/core/init",
+    ],
+    shared_libs: [
+        "libbase",
+    ],
+}

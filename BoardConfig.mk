@@ -241,3 +241,7 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 # Vendor
 include vendor/xiaomi/ruan/BoardConfigVendor.mk
 BUILD_BROKEN_DISABLE_ARTIFACT_PATH_REQUIREMENTS := true
+
+# Unified dizi/ruan init
+TARGET_INIT_VENDOR_LIB := //device/xiaomi/ruan/init:libinit_ruan
+TARGET_RECOVERY_DEVICE_MODULES := libinit_ruan
