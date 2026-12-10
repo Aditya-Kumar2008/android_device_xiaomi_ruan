@@ -101,6 +101,7 @@ TARGET_KERNEL_CLANG_PATH := $(abspath prebuilts/clang/kernel/linux-x86/clang-r41
 # 5.10 only passes --target to clang when CROSS_COMPILE is set, and Lineage
 # leaves it empty for clang-only builds; with LLVM=1 it is used for nothing else.
 TARGET_KERNEL_ADDITIONAL_FLAGS := CROSS_COMPILE=aarch64-linux-gnu-
+RUAN_PREBUILT_KERNEL := true
 ifeq ($(RUAN_PREBUILT_KERNEL),true)
 TARGET_FORCE_PREBUILT_KERNEL := true
 TARGET_PREBUILT_KERNEL := $(KERNEL_PATH)/Image
@@ -239,3 +240,4 @@ WPA_SUPPLICANT_VERSION := VER_0_8_X
 
 # Vendor
 include vendor/xiaomi/ruan/BoardConfigVendor.mk
+BUILD_BROKEN_DISABLE_ARTIFACT_PATH_REQUIREMENTS := true

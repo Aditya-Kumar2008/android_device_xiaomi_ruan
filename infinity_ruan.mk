@@ -38,3 +38,8 @@ PRODUCT_GMS_CLIENTID_BASE := android-xiaomi
 # Project Infinity X
 INFINITY_MAINTAINER := Aditya
 WITH_GAPPS ?= true
+
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/lib64/libtensorflowlite_gpu_jni.so \
+    system/lib64/libtensorflowlite_jni.so
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false

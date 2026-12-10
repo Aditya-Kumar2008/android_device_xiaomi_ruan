@@ -11,3 +11,4 @@ dontaudit vendor_qti_init_shell self:capability dac_read_search;
 allow vendor_qti_init_shell xiaomi_pen_exec:file rx_file_perms;
 get_prop(vendor_qti_init_shell, vendor_pen_active_prop)
 get_prop(vendor_qti_init_shell, vendor_pen_prop)
+allow vendor_qti_init_shell proc_uptime:file r_file_perms;
