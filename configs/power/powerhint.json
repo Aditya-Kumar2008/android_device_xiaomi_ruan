@@ -275,43 +275,43 @@
             "PowerHint": "INTERACTION",
             "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
             "Value": "0:1958400 1:1958400 2:1958400 3:1958400 4:1497600 5:1497600 6:1497600 7:1497600",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedBoost",
             "Value": "2",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedBusyHysteresisEnableCpus",
             "Value": "240",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedBusyHystNs",
             "Value": "39",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "sysDevicesSystemCpuCpu0CoreCtlMinCpus",
             "Value": "3",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedMinTaskUtilForColocation",
             "Value": "0",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "INTERACTION",
             "Node": "procSysWaltSchedMinTaskUtilForBoost",
             "Value": "0",
-            "Duration": 0
+            "Duration": 100
         },
         {
             "PowerHint": "LAUNCH",
@@ -592,7 +592,7 @@
         {
             "PowerHint": "INTERACTION",
             "Node": "sysClassKgslKgsl3d0DevfreqMinFreq",
-            "Duration": 0,
+            "Duration": 100,
             "Value": "600000000"
         },
         {

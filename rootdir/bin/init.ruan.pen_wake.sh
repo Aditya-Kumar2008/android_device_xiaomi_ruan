@@ -32,5 +32,5 @@ while true; do
         fi
     fi
     last=$cur
-    sleep 0.25
+    if [ "$(getprop vendor.pen.state)" = "connected" ]; then sleep 0.5; else sleep 2; fi
 done
