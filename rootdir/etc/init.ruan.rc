@@ -151,3 +151,8 @@ service vendor.pen_wake /vendor/bin/init.ruan.pen_wake.sh
 
 on property:sys.boot_completed=1
     start vendor.pen_wake
+
+# Reset any boot-time CPU min-frequency pin (FIXED_PERFORMANCE hint leak).
+# Without this the CPU stays clamped at >=1.5 GHz and the device overheats.
+on property:sys.boot_completed=1
+    write /sys/kernel/msm_performance/parameters/cpu_min_freq "0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0"

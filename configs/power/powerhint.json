@@ -599,7 +599,7 @@
             "PowerHint": "FIXED_PERFORMANCE",
             "Node": "sysKernelMsmPerformanceParametersCpuMinFreq",
             "Duration": 0,
-            "Value": "0:1497600 1:1497600 2:1497600 3:1497600 4:1497600 5:1497600 6:1497600 7:1497600"
+            "Value": "0:0 1:0 2:0 3:0 4:0 5:0 6:0 7:0"
         },
         {
             "PowerHint": "FIXED_PERFORMANCE",
